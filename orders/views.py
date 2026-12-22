@@ -2,6 +2,7 @@ from django.shortcuts import render
 from .forms import OrderCreateForm
 from .models import Order, OrderItem
 from cart.cart import Cart
+from .task import order_created
 
 # Create your views here.
 
@@ -15,6 +16,8 @@ def order_create(request):
                 OrderItem.objects.create(order=order, product=item['product'], price=item['price'], quantity=item['quantity'],)
             # clear the cart
             cart.clear()
+            # lunch asynchronous email task
+            order_created.delay(order.id)
             context = {'order': order}
             return render(request, 'orders/order/created.html', context)
     else:
