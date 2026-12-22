@@ -7,12 +7,17 @@ click-didyoumean==0.3.1
 click-plugins==1.1.1.2
 click-repl==0.4.1
 Django==5.0.14
+flower==2.0.1
+humanize==4.17.0
 kombu==5.7.0
 pillow==13.0.0
+prometheus_client==0.27.0
 prompt_toolkit==3.0.53
 python-dateutil==2.9.0.post0
+pytz==2026.6
 six==1.17.0
 sqlparse==0.6.1
+tornado==6.6.2
 typing_extensions==4.16.0
 tzdata==2026.6
 tzlocal==5.4.5
