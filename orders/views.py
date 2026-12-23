@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .forms import OrderCreateForm
 from .models import Order, OrderItem
 from cart.cart import Cart
@@ -16,10 +16,12 @@ def order_create(request):
                 OrderItem.objects.create(order=order, product=item['product'], price=item['price'], quantity=item['quantity'],)
             # clear the cart
             cart.clear()
-            # lunch asynchronous email task
+            # launch asynchronous task
             order_created.delay(order.id)
-            context = {'order': order}
-            return render(request, 'orders/order/created.html', context)
+            # set the order in the session
+            request.session['order_id'] = order.id
+            # redirect for payment
+            return redirect('payment:process')
     else:
         form = OrderCreateForm()
     context = {'cart': cart, 'form': form}
